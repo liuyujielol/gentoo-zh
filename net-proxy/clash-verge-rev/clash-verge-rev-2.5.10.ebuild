@@ -81,14 +81,11 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-2.5.7-openrc-detection.patch
+	"${FILESDIR}"/${PN}-2.5.7-openrc-installer.patch
 )
 
 src_prepare() {
 	default
-
-	pushd "${WORKDIR}/${SERVICE_P}" >/dev/null || die
-	eapply "${FILESDIR}"/${PN}-2.5.7-openrc-installer.patch
-	popd >/dev/null || die
 
 	# FIXME: tempfile or moreutils?
 	#jq ... "${S}/package.json" > tmp.json && mv tmp.json "${S}/package.json" || die
